@@ -1,5 +1,7 @@
 # base-node-ionic
 
+[![Descargas de Docker](https://img.shields.io/docker/pulls/sinfallas/base-node-ionic?style=flat&logo=docker&color=blue)](https://hub.docker.com/r/sinfallas/base-node-ionic)
+
 Warning: NPM has been replaced with PNPM
 
 A node Docker image with ionic and pnpm. The tag corresponds to the node version
