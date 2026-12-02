@@ -64,6 +64,16 @@ target "validate" {
   output    = ["type=docker,compression=uncompressed"]
 }
 
+target "validate-arm64" {
+  inherits  = ["_common"]
+  platforms = ["linux/arm64"]
+  args = {
+    NODE_VERSION = LATEST_NODE_VERSION
+  }
+  tags   = ["${IMAGE_NAME}:validate-arm64-${LATEST_NODE_VERSION}"]
+  output = ["type=docker,compression=uncompressed"]
+}
+
 target "release" {
   inherits = ["_common"]
   name     = "node-${node}"
