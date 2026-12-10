@@ -223,6 +223,44 @@ validar_imagen() {
       promptfoo --version >/dev/null
       calm --version >/dev/null
       appium --version >/dev/null
+      markdownlint-cli2 --version >/dev/null
+      prettier --version >/dev/null
+      cyclonedx-npm --version >/dev/null
+      eslint --version >/dev/null
+      vue-tsc --version >/dev/null
+      tsc --version >/dev/null
+      mkdir -p /tmp/lint-smoke
+      cd /tmp/lint-smoke
+      printf "# Valid Title\n\nValid paragraph.\n" > ok.md
+      printf "#BadHeading\n\n### Skipped level\n" > bad.md
+      markdownlint-cli2 ok.md >/dev/null
+      if markdownlint-cli2 bad.md >/dev/null 2>&1; then
+        printf "ERROR: markdownlint-cli2 no falló con bad.md\n" >&2
+        exit 1
+      fi
+      printf "const ok = 1;\n" > ok.js
+      printf "const   bad=1" > bad.js
+      prettier --check ok.js >/dev/null
+      if prettier --check bad.js >/dev/null 2>&1; then
+        printf "ERROR: prettier no falló con bad.js\n" >&2
+        exit 1
+      fi
+      printf "export default [{ rules: { \"no-unused-vars\": \"error\" } }];\n" > eslint.config.mjs
+      printf "export const clean = 1;\n" > clean.mjs
+      printf "const unusedVar = 1;\n" > unused.mjs
+      eslint clean.mjs >/dev/null
+      if eslint unused.mjs >/dev/null 2>&1; then
+        printf "ERROR: eslint no falló con unused.mjs\n" >&2
+        exit 1
+      fi
+      printf "{\"compilerOptions\":{\"strict\":true,\"noEmit\":true}}\n" > tsconfig.json
+      printf "export const sum = (a: number, b: number): number => a + b;\n" > good.ts
+      vue-tsc --noEmit -p tsconfig.json
+      printf "export const broken: number = \"not-a-number\";\n" > bad.ts
+      if vue-tsc --noEmit -p tsconfig.json >/dev/null 2>&1; then
+        printf "ERROR: vue-tsc no falló con bad.ts\n" >&2
+        exit 1
+      fi
       [[ -d /opt/qa11x/node_modules/@axe-core/playwright ]]
       [[ -d /opt/qa11x/node_modules/@pact-foundation/pact ]]
       [[ ! -d /usr/local/lib/node_modules/npm ]]

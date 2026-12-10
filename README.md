@@ -21,7 +21,7 @@
 ## 3. Preinstalled Toolchain and Global Packages
 
 * **Runtime & Package Manager:** `node`, `pnpm` (`minimum-release-age=1440`), `@ionic/cli`, with bundled `npm`/`npx` removed and `npm-shield.sh` guarding `/usr/local/bin/npm`.
-* **QA-11X v2 Global Tools (`/opt/qa11x/node_modules`):** `promptfoo` (`pf`), `@finos/calm-cli` (`calm`), `@axe-core/playwright`, `appium`, `@pact-foundation/pact`, `@pact-foundation/pact-cli`.
+* **QA-11X v2 Global Tools (`/opt/qa11x/node_modules`):** `promptfoo` (`pf`), `@finos/calm-cli` (`calm`), `@axe-core/playwright`, `appium`, `@pact-foundation/pact`, `@pact-foundation/pact-cli`, `markdownlint-cli2`, `prettier`, `@cyclonedx/cyclonedx-npm` (`cyclonedx-npm`), `eslint`, `vue-tsc`, `typescript` (`tsc`).
 * **System Utilities:** `ca-certificates`, `tzdata`, `s3fs`, `awscli`, `wget`, `nano`, `curl`, `git`.
 
 ## 4. Environment Variables, Permissions, and HEALTHCHECK
@@ -33,7 +33,7 @@
 | `PNPM_HOME` | `/pnpm` | Pre-configured global `pnpm` home |
 | `QA11X_GLOBAL_DIR` / `NODE_PATH` | `/opt/qa11x` / `/opt/qa11x/node_modules:...` | Air-gapped access to preinstalled QA-11X v2 packages |
 | `PROMPTFOO_DISABLE_TELEMETRY` / `DO_NOT_TRACK` | `1` / `1` | Telemetry disabled by default |
-| `HEALTHCHECK` | `node`, `pnpm`, `ionic` `--version` | Interval `30s`, timeout `10s`, retries `3` |
+| `HEALTHCHECK` | `node`, `pnpm`, `ionic`, `prettier`, `eslint`, `vue-tsc`, `markdownlint-cli2`, `cyclonedx-npm` | Interval `30s`, timeout `10s`, retries `3` |
 
 ## 5. Quickstart (`docker run` and `docker-compose.yml`)
 
