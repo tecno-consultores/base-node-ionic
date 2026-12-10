@@ -8,7 +8,7 @@
 
 ## 1. Purpose and Technical Summary
 
-`sinfallas/base-node-ionic` is a multi-architecture (`linux/amd64`, `linux/arm64`), non-root (`10001:10001`) Node.js QA-11X v2 Docker image featuring `pnpm`, Ionic CLI, `npm-shield.sh` (blocking mutating `npm install`/`ci`/`update` in favor of `pnpm`), and pre-baked QA-11X v2 tools (`promptfoo`, `@finos/calm-cli`, `@axe-core/playwright`, `appium`, `@pact-foundation/pact`). It supports arbitrary host UID overrides (`-u "$(id -u):$(id -g)"`) and air-gapped execution (`--network none --read-only --tmpfs /tmp:rw,exec,nosuid,nodev`).
+`sinfallas/base-node-ionic` is a multi-architecture (`linux/amd64`, `linux/arm64`), non-root (`10001:10001`) Node.js QA-11X v2 Docker image featuring `pnpm`, Ionic CLI, `npm-shield.sh` (removing bundled `npm`/`npx` to eliminate embedded CVEs and enforcing `pnpm`), and pre-baked QA-11X v2 tools (`promptfoo`, `@finos/calm-cli`, `@axe-core/playwright`, `appium`, `@pact-foundation/pact`). It supports arbitrary host UID overrides (`-u "$(id -u):$(id -g)"`) and air-gapped execution (`--network none --read-only --tmpfs /tmp:rw,exec,nosuid,nodev`).
 
 ## 2. Supported Tags and Architectures
 
@@ -20,7 +20,7 @@
 
 ## 3. Preinstalled Toolchain and Global Packages
 
-* **Runtime & Package Manager:** `node`, `pnpm` (`minimum-release-age=1440`), `@ionic/cli`, and `npm-shield.sh` guarding `/usr/local/bin/npm`.
+* **Runtime & Package Manager:** `node`, `pnpm` (`minimum-release-age=1440`), `@ionic/cli`, with bundled `npm`/`npx` removed and `npm-shield.sh` guarding `/usr/local/bin/npm`.
 * **QA-11X v2 Global Tools (`/opt/qa11x/node_modules`):** `promptfoo` (`pf`), `@finos/calm-cli` (`calm`), `@axe-core/playwright`, `appium`, `@pact-foundation/pact`, `@pact-foundation/pact-cli`.
 * **System Utilities:** `ca-certificates`, `tzdata`, `s3fs`, `awscli`, `wget`, `nano`, `curl`, `git`.
 

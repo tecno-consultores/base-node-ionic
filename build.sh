@@ -147,6 +147,7 @@ auditar_trivy_config() {
   docker run --rm --restart=no --network none \
     -v "${SCRIPT_DIR}:/src:ro" \
     "$TRIVY_IMAGE" config \
+    --skip-check-update \
     --file-patterns 'dockerfile:^Dockerfile.*$' \
     --severity HIGH,CRITICAL \
     --exit-code 1 \
@@ -224,12 +225,19 @@ validar_imagen() {
       appium --version >/dev/null
       [[ -d /opt/qa11x/node_modules/@axe-core/playwright ]]
       [[ -d /opt/qa11x/node_modules/@pact-foundation/pact ]]
+      [[ ! -d /usr/local/lib/node_modules/npm ]]
+      [[ ! -e /usr/local/bin/.npm-real ]]
+      [[ ! -e /usr/local/bin/npx ]]
       if npm install >/dev/null 2>&1; then
         printf "ERROR: npm-shield no bloqueó npm install\n" >&2
         exit 1
       fi
       if npm ci >/dev/null 2>&1; then
         printf "ERROR: npm-shield no bloqueó npm ci\n" >&2
+        exit 1
+      fi
+      if npm --version >/dev/null 2>&1; then
+        printf "ERROR: npm-shield no bloqueó npm --version\n" >&2
         exit 1
       fi
     '
