@@ -1,3 +1,6 @@
+2026-12-18 — Remove Redundant Driverless Mobile & Browser Packages
+- Remove driverless appium (no Android SDK/Java/drivers; mobile E2E runs in sinfallas/base-mobile-appium) and @axe-core/playwright (no Playwright/browsers; browser a11y runs in mcr.microsoft.com/playwright) from Dockerfile, build.sh smoke checks, and README.md.
+
 * commit 63b01cde0e1e9b9b3315725d59c3516ae855ed2a (HEAD -> main)
 | Author: Jesus Palencia <sinfallas@gmail.com>
 | Date:   Thu Nov 12 08:20:23 2026 -0400

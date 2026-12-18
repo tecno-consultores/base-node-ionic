@@ -260,7 +260,6 @@ validar_imagen() {
         printf "ERROR: vue-tsc no falló con bad.ts\n" >&2
         exit 1
       fi
-      [[ -d /opt/qa11x/node_modules/@axe-core/playwright ]]
       [[ -d /opt/qa11x/node_modules/@pact-foundation/pact ]]
       [[ ! -d /usr/local/lib/node_modules/npm ]]
       [[ ! -e /usr/local/bin/.npm-real ]]
