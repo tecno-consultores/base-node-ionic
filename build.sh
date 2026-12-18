@@ -222,7 +222,6 @@ validar_imagen() {
       aws --version >/dev/null
       promptfoo --version >/dev/null
       calm --version >/dev/null
-      appium --version >/dev/null
       markdownlint-cli2 --version >/dev/null
       prettier --version >/dev/null
       cyclonedx-npm --version >/dev/null
