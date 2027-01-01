@@ -4,7 +4,13 @@ All notable changes to `sinfallas/base-node-ionic` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] - 2026-12-18
+## [1.6.0] - 2026-12-31
+
+### Added
+- Added standalone Docker Hub overview (`DOCKERHUB.md`).
+
+### Security
+- Raised hoisted `pnpm` override floors in `Dockerfile` to `tar@^8.1.5` (`CVE-2026-162048`) and `ws@^8.23.4` (`CVE-2026-162250`) and rebuilt the multi-arch matrix (`22`, `24`, `26`, `latest`).
 
 ### Removed
 - Removed driverless `appium` (mobile E2E runs in `sinfallas/base-mobile-appium`) and browserless `@axe-core/playwright` (browser a11y runs in `mcr.microsoft.com/playwright`) from `Dockerfile`, `build.sh`, and `README.md`.
